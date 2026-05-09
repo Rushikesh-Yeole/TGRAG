@@ -1,0 +1,16 @@
+services:
+  benchmark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tgrag-benchmark
+    volumes:
+      - ./results:/experiment/results
+    environment:
+      - PYTHONUNBUFFERED=1
+      - RANDOM_SEED=${RANDOM_SEED:-42}
+      - NUM_AGENTS=${NUM_AGENTS:-100}
+      - SESSIONS_PER_AGENT=${SESSIONS_PER_AGENT:-100}
+      - FAILURE_RATE=${FAILURE_RATE:-0.40}
+      - CAUSAL_CHAIN_RATE=${CAUSAL_CHAIN_RATE:-0.25}
+    command: python -u run_experiment.py
